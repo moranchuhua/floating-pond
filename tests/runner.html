@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8">
+  <title>小池浏览器验证</title>
+  <div id="app"></div>
+  <pre id="results" style="position:fixed;inset:0;margin:0;background:#faf9ed;z-index:100;overflow:auto;padding:20px"></pre>
+  <script type="module">
+    import '/src/style.css'
+    import { run } from './browser-check.js'
+
+    const results = document.querySelector('#results')
+    try {
+      const response = await fetch('/')
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html')
+      document.querySelector('#app').replaceChildren(...page.querySelector('#app').children)
+      results.textContent = JSON.stringify(await run(), null, 2)
+      document.title = '验证通过'
+    } catch (error) {
+      results.textContent = String(error.stack)
+      document.title = '验证失败'
+    }
+  </script>
+</html>

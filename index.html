@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#f5f3eb" />
+    <meta name="description" content="轻点水面，送花瓣回家。一款无需匆忙的治愈系池塘小游戏。" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>浮光小池 · 片刻清闲</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><svg data-icon="leaf"></svg></div>
+          <div>
+            <h1>浮光小池<span class="brand-dot">。</span></h1>
+            <p>偷得浮生 · 片刻清闲</p>
+          </div>
+          <span class="brand-divider"></span>
+          <div class="session">本次拾光 <strong id="session-count">0</strong><span>片花瓣</span></div>
+        </div>
+        <nav aria-label="池塘设置">
+          <button id="sound" class="icon-button" aria-label="开启声音" title="开启声音"><svg data-icon="mute"></svg></button>
+          <button id="settings-button" class="icon-button" aria-label="打开设置" aria-expanded="false"><svg data-icon="settings"></svg></button>
+        </nav>
+      </header>
+      <main class="pond-wrap">
+        <div class="pond-caption"><span class="little-line"></span> 一方小池，安放心绪</div>
+        <canvas id="pond" tabindex="0" aria-label="池塘水面。花瓣回收点在荷叶旁的微光处。轻点水面、长按后释放，或按空格和回车产生涟漪。"></canvas>
+        <div id="intro" class="intro">
+          <span class="intro-ring"></span>
+          <h2>轻点水面，送花瓣回家。</h2>
+          <p>在花瓣外侧轻点，把它推向荷叶旁的微光。</p>
+          <span class="intro-small">轻点泛起涟漪 · 长按蓄起温柔的力量</span>
+        </div>
+        <div class="target-note" id="target-note" aria-hidden="true">花瓣回收点</div>
+        <div id="toast" role="status" class="toast"></div>
+        <div class="water-note"><span></span> 不必匆忙，池水自有方向</div>
+      </main>
+      <footer>
+        <div class="progress-copy">
+          <svg data-icon="spark"></svg>
+          <div>
+            <p id="progress-title"></p>
+            <span id="progress-subtitle"></span>
+          </div>
+        </div>
+        <button id="decor-toggle" class="decor-toggle" aria-controls="decorations" aria-expanded="false">
+          <svg data-icon="lotus"></svg>
+          <span>装点小池</span><span class="unlock-count"></span><span class="chevron">⌃</span>
+        </button>
+        <span class="footer-note">此刻，只管放松</span>
+      </footer>
+      <section id="decorations" class="decorations" aria-label="池塘装饰" hidden>
+        <div class="decor-heading">
+          <span>把喜欢的风景，留在小池</span>
+          <button id="decor-close" aria-label="收起装饰栏">收起 ↓</button>
+        </div>
+        <div id="decor-list" class="decor-list"></div>
+        <p class="decor-help">每拾起 <span id="decoration-threshold"></span> 片花瓣，遇见一种新风景 · 点击已解锁装饰即可显示或收起</p>
+      </section>
+      <section id="settings" class="settings" aria-label="设置" hidden>
+        <div class="settings-heading">
+          <h2>小池设置</h2>
+          <button id="settings-close" class="close-button" aria-label="关闭设置">×</button>
+        </div>
+        <label class="setting-row" for="sound-check">
+          <span>池畔琴音<small>由你开启，随花瓣轻响</small></span>
+          <input id="sound-check" type="checkbox" role="switch">
+        </label>
+        <label class="volume-row" for="volume">
+          声音音量 <output id="volume-output"></output>
+          <input id="volume" type="range" min="0" max="100" step="1">
+        </label>
+        <label class="setting-row" for="reduced">
+          <span>减少动态效果<small>更安静的水面，更少的微光</small></span>
+          <input id="reduced" type="checkbox" role="switch">
+        </label>
+        <p class="save-note">进度会自动留在此浏览器中</p>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
